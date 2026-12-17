@@ -1,0 +1,16 @@
+{
+  "name": "Itzania Lácteos — Sistema de control",
+  "short_name": "Itzania",
+  "description": "Acopio de leche, cuajadas, inventario, rutas y punto de venta. Funciona sin internet.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6eae8",
+  "theme_color": "#141a18",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icono-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

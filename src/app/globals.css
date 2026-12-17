@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Itzania ERP — sistema visual
+   Instrumento de trabajo: fondo gris frio de planta, paneles blancos, tinta
+   casi negra con sesgo verde.
+
+   CODIGO DE COLOR. El color siempre quiere decir algo y siempre quiere decir
+   lo mismo, en toda la aplicacion:
+
+     AZUL   lo que entra al negocio: leche, acopio, litros, rutas y clientes.
+     AMBAR  lo que esta en proceso o cuesta: produccion, inventario, gastos.
+            Tambien marca lo que hay que vigilar.
+     VERDE  dinero que entra y lo que esta en orden: venta, utilidad, cuadra.
+     ROJO   problema que hay que atender: faltante, merma, caja descuadrada,
+            leche rebajada, producto agotado.
+
+   Cada color tiene tres intensidades: el tono de texto (contraste AA sobre
+   blanco), el "vivo" para marcas y barras, y el "tenue" para fondos.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  --color-fondo: #e6eae8;
+  --color-panel: #ffffff;
+  --color-tinte: #f1f4f2;
+  --color-tinta: #141a18;
+  --color-suave: #5f6b66;
+  --color-regla: #d7dcd9;
+
+  --color-verde: #0f6b52;
+  --color-verde-vivo: #19a173;
+  --color-verde-tenue: #e3f2ec;
+
+  --color-ambar: #8a5a00;
+  --color-ambar-vivo: #d08700;
+  --color-ambar-tenue: #fdf0d6;
+
+  --color-rojo: #a52a1b;
+  --color-rojo-vivo: #d63b26;
+  --color-rojo-tenue: #fbe5e1;
+
+  --color-azul: #1d4e7a;
+  --color-azul-vivo: #2f7cc2;
+  --color-azul-tenue: #e5eef7;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Los estilos de elemento van en la capa base: sin capa ganarian sobre las
+   utilidades de Tailwind (un `color: inherit` suelto deja sin color blanco al
+   boton primario). */
+@layer base {
+  html {
+    background: var(--color-fondo);
+  }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tinta);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: var(--color-tinta);
+    color: #fff;
+  }
+}
+
+/* Cifras tabulares donde las columnas tienen que alinear. */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6cdc9;
+  border: 3px solid var(--color-fondo);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aab3ae;
+}
+
+/* La fila sobre la que esta el cursor se resalta: ayuda a seguir el renglon
+   en tablas anchas de kilos y pesos. */
+.tabla tbody tr:hover:not([data-estado]) {
+  background: var(--color-tinte);
+}
+
+/* Una fila con problema se ve desde lejos, sin tener que leerla. */
+.tabla tbody tr[data-estado="alerta"] {
+  background: color-mix(in srgb, var(--color-rojo-tenue) 70%, white);
+}
+.tabla tbody tr[data-estado="aviso"] {
+  background: color-mix(in srgb, var(--color-ambar-tenue) 60%, white);
+}
+.tabla tbody tr[data-estado="alerta"]:hover {
+  background: var(--color-rojo-tenue);
+}
+.tabla tbody tr[data-estado="aviso"]:hover {
+  background: var(--color-ambar-tenue);
+}
+
+/* Una sola transicion, y solo para lo que responde a una accion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.aparece {
+  animation: aparece 180ms ease-out;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Al imprimir un ticket se imprime solo el ticket, no la pantalla entera. */
+  body:has(#ticket-impresion) * {
+    visibility: hidden;
+  }
+  body:has(#ticket-impresion) #ticket-impresion,
+  body:has(#ticket-impresion) #ticket-impresion * {
+    visibility: visible;
+  }
+  body:has(#ticket-impresion) #ticket-impresion {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm;
+    padding: 0;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .panel-impreso {
+    border: 1px solid #999 !important;
+    break-inside: avoid;
+  }
+}
